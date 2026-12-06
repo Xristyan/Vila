@@ -1,0 +1,6 @@
+.DS_Store
+.od-skills/
+DESIGN-HANDOFF.md
+DESIGN-MANIFEST.json
+*.artifact.json
+node_modules/
