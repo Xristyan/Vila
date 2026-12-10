@@ -847,6 +847,13 @@
         .hero-inner { padding-bottom: .5rem; }
         .hero-arrow { width: 2.4rem; height: 2.4rem; }
       }
+      /* Pricing card on phones: stack */
+      @media (max-width: 760px) {
+        .price-card { grid-template-columns: 1fr !important; gap: 1.25rem !important; }
+        .price-side { padding-left: 0 !important; padding-top: 1.25rem; border-left: 0 !important; border-top: 1px solid rgba(23,28,26,.14); }
+        .price-card .price-list li, .price-card .btn-main { white-space: normal; }
+        .price-head { flex-wrap: wrap; }
+      }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
