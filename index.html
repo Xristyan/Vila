@@ -557,10 +557,20 @@
       #gallery-grid { display: grid !important; columns: auto !important; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 42vw; gap: 6px; }
       @media (min-width: 768px) { #gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(170px, 17vw, 250px); gap: 8px; } }
       #gallery-grid .gallery-item { aspect-ratio: auto !important; height: 100%; margin: 0 !important; border-radius: 2px !important; }
-      #gallery-grid .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
-      #gallery-grid .gallery-item:nth-child(10), #gallery-grid .gallery-item:nth-child(15), #gallery-grid .gallery-item:nth-child(20) { grid-column: span 2; }
-      #gallery-grid:not(.is-expanded) .gallery-item:nth-child(n+10) { display: none; }
-      @media (max-width: 767px) { #gallery-grid:not(.is-expanded) .gallery-item:nth-child(n+6) { display: none; } }
+      #gallery-grid { grid-auto-flow: dense; }
+      #gallery-grid .gallery-item.is-filtered, #gallery-grid .gallery-item.is-collapsed { display: none; }
+      #gallery-grid .gallery-item.g-big { grid-column: span 2; grid-row: span 2; }
+      #gallery-grid .gallery-item.g-wide { grid-column: span 2; }
+      .gallery-tabs { display: flex; gap: .5rem; margin: 0 -1.5rem 1.75rem; padding: 0 1.5rem .25rem; overflow-x: auto; scrollbar-width: none; }
+      .gallery-tabs::-webkit-scrollbar { display: none; }
+      .gallery-tab { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid rgba(23,28,26,.2); border-radius: 999px; background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 500; cursor: pointer; transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+      .gallery-tab span { font-size: 12px; color: #6b726d; transition: color .25s ease; }
+      .gallery-tab:hover { border-color: var(--ink); }
+      .gallery-tab.is-active { background: var(--pine); border-color: var(--pine); color: var(--paper); }
+      .gallery-tab.is-active span { color: var(--brass-l); }
+      #gallery-grid .gallery-item.is-entering { animation: galleryIn .45s ease both; }
+      @keyframes galleryIn { from { opacity: 0; } to { opacity: 1; } }
+      .gallery-more[hidden] { display: none; }
       .gallery-more { margin-top: 2.5rem; display: flex; justify-content: center; }
       .lightbox-slide img, .lightbox-slide video { border-radius: 2px !important; }
       #lightbox-counter { color: rgba(250,248,243,.7) !important; letter-spacing: .12em; }
@@ -1215,10 +1225,18 @@
             </p>
           </div>
 
+          <div class="gallery-tabs" role="group" aria-label="Категории снимки">
+            <button type="button" class="gallery-tab is-active" data-filter="all" aria-pressed="true">Всички <span>21</span></button>
+            <button type="button" class="gallery-tab" data-filter="outside" aria-pressed="false">Двор и джакузи <span>5</span></button>
+            <button type="button" class="gallery-tab" data-filter="living" aria-pressed="false">Дневна и кухня <span>4</span></button>
+            <button type="button" class="gallery-tab" data-filter="rooms" aria-pressed="false">Спални и бани <span>6</span></button>
+            <button type="button" class="gallery-tab" data-filter="around" aria-pressed="false">Околността <span>6</span></button>
+          </div>
+
           <div id="gallery-grid">
             <button
               type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="outside" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-master-suite"
               data-image="assets/images/hero-villa-exterior.webp"
               data-placeholder="from-sage-200 to-sage-300"
@@ -1253,10 +1271,9 @@
                 </svg>
               </span>
             </button>
-
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="outside" class="gallery-item reveal overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-video"
               data-video="assets/images/video-terasa.mp4"
               aria-label="Преглед: Видео"
@@ -1278,7 +1295,7 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="outside" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-dining-room"
               data-image="assets/images/gallery-02.webp"
               data-placeholder="from-timber-200 to-timber-300"
@@ -1315,7 +1332,7 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="outside" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-outdoor-terrace"
               data-image="assets/images/gallery-03.webp"
               data-placeholder="from-cream-200 to-sage-100"
@@ -1350,10 +1367,9 @@
                 </svg>
               </span>
             </button>
-
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="outside" class="gallery-item reveal overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-inner-courtyard"
               data-image="assets/images/gallery-13.webp"
               data-placeholder="from-timber-200 to-timber-300"
@@ -1390,7 +1406,7 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[5/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="living" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[5/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-spa-bathroom"
               data-image="assets/images/gallery-04.webp"
               data-placeholder="from-sage-100 to-timber-100"
@@ -1425,10 +1441,9 @@
                 </svg>
               </span>
             </button>
-
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[2/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="living" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[2/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-forest-trail"
               data-image="assets/images/gallery-05.webp"
               data-placeholder="from-timber-100 to-sage-200"
@@ -1465,7 +1480,7 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[16/11] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="living" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[16/11] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-sunset-view"
               data-image="assets/images/gallery-06.webp"
               data-placeholder="from-sage-300 to-charcoal-700"
@@ -1502,408 +1517,7 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-private-jacuzzi"
-              data-image="assets/images/gallery-07.webp"
-              aria-label="Преглед: Спалня с две легла"
-            >
-              <img
-                src="assets/images/gallery-07.webp"
-                alt="Спалня с две легла в къщите за гости в Голяма Желязна"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-gourmet-kitchen"
-              data-image="assets/images/gallery-08.webp"
-              aria-label="Преглед: Спалня"
-            >
-              <img
-                src="assets/images/gallery-08.webp"
-                alt="Спалня с две единични легла в къщите за гости край язовир Сопот"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[4/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-stone-fireplace"
-              data-image="assets/images/gallery-09.webp"
-              aria-label="Преглед: Спалня с двойно легло"
-            >
-              <img
-                src="assets/images/gallery-09.webp"
-                alt="Спалня с двойно легло в къщите за гости в Голяма Желязна"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[2/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-guest-bedroom"
-              data-image="assets/images/gallery-10.webp"
-              aria-label="Преглед: Спалня с изглед към двора"
-            >
-              <img
-                src="assets/images/gallery-10.webp"
-                alt="Спалня с двойно легло и изглед към двора в къщите за гости край язовир Сопот"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[5/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-alpine-lake"
-              data-image="assets/images/gallery-11.webp"
-              aria-label="Преглед: Коридор"
-            >
-              <img
-                src="assets/images/gallery-11.webp"
-                alt="Коридор към спалните във вилата"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-cedar-deck"
-              data-image="assets/images/gallery-12.webp"
-              aria-label="Преглед: Баня с душ"
-            >
-              <img
-                src="assets/images/gallery-12.webp"
-                alt="Баня с душ кабина в къщите за гости край язовир Сопот"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[4/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-autumn-flower"
-              data-image="assets/images/gallery-14.webp"
-              data-placeholder="from-sage-200 to-sage-300"
-              aria-label="Преглед: Есенно цвете"
-            >
-              <img
-                src="assets/images/gallery-14.webp"
-                alt="Есенно цвете в гората край с. Голяма Желязна"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-mushrooms"
-              data-image="assets/images/gallery-15.webp"
-              data-placeholder="from-sage-200 to-sage-300"
-              aria-label="Преглед: Гъби"
-            >
-              <img
-                src="assets/images/gallery-15.webp"
-                alt="Набрани гъби от поляните около с. Голяма Желязна"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-horses"
-              data-image="assets/images/gallery-16.webp"
-              data-placeholder="from-sage-200 to-sage-300"
-              aria-label="Преглед: Коне"
-            >
-              <img
-                src="assets/images/gallery-16.webp"
-                alt="Коне на паша сред дърветата край с. Голяма Желязна"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-fishing"
-              data-image="assets/images/gallery-17.webp"
-              data-placeholder="from-sage-200 to-sage-300"
-              aria-label="Преглед: Риболов"
-            >
-              <img
-                src="assets/images/gallery-17.webp"
-                alt="Риболов на язовир Сопот"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-1 overflow-hidden rounded-sm aspect-[4/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
-              data-od-id="gallery-item-dam-sunset"
-              data-image="assets/images/gallery-18.webp"
-              data-placeholder="from-sage-200 to-sage-300"
-              aria-label="Преглед: Залез над язовира"
-            >
-              <img
-                src="assets/images/gallery-18.webp"
-                alt="Залез над язовир Сопот"
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
-              ></div>
-              <span
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-                  />
-                </svg>
-              </span>
-            </button>
-            <button
-              type="button"
-              class="gallery-item reveal reveal-delay-2 overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="living" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-fireplace-popcorn"
               data-image="assets/images/gallery-19.webp"
               data-placeholder="from-sage-200 to-sage-300"
@@ -1940,7 +1554,408 @@
             </button>
             <button
               type="button"
-              class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-cat="rooms" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-private-jacuzzi"
+              data-image="assets/images/gallery-07.webp"
+              aria-label="Преглед: Спалня с две легла"
+            >
+              <img
+                src="assets/images/gallery-07.webp"
+                alt="Спалня с две легла в къщите за гости в Голяма Желязна"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="rooms" class="gallery-item reveal overflow-hidden rounded-sm aspect-[16/10] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-gourmet-kitchen"
+              data-image="assets/images/gallery-08.webp"
+              aria-label="Преглед: Спалня"
+            >
+              <img
+                src="assets/images/gallery-08.webp"
+                alt="Спалня с две единични легла в къщите за гости край язовир Сопот"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="rooms" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[4/5] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-stone-fireplace"
+              data-image="assets/images/gallery-09.webp"
+              aria-label="Преглед: Спалня с двойно легло"
+            >
+              <img
+                src="assets/images/gallery-09.webp"
+                alt="Спалня с двойно легло в къщите за гости в Голяма Желязна"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="rooms" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[2/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-guest-bedroom"
+              data-image="assets/images/gallery-10.webp"
+              aria-label="Преглед: Спалня с изглед към двора"
+            >
+              <img
+                src="assets/images/gallery-10.webp"
+                alt="Спалня с двойно легло и изглед към двора в къщите за гости край язовир Сопот"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="rooms" class="gallery-item reveal overflow-hidden rounded-sm aspect-[5/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-alpine-lake"
+              data-image="assets/images/gallery-11.webp"
+              aria-label="Преглед: Коридор"
+            >
+              <img
+                src="assets/images/gallery-11.webp"
+                alt="Коридор към спалните във вилата"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="rooms" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-cedar-deck"
+              data-image="assets/images/gallery-12.webp"
+              aria-label="Преглед: Баня с душ"
+            >
+              <img
+                src="assets/images/gallery-12.webp"
+                alt="Баня с душ кабина в къщите за гости край язовир Сопот"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" class="gallery-item reveal overflow-hidden rounded-sm aspect-[4/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-autumn-flower"
+              data-image="assets/images/gallery-14.webp"
+              data-placeholder="from-sage-200 to-sage-300"
+              aria-label="Преглед: Есенно цвете"
+            >
+              <img
+                src="assets/images/gallery-14.webp"
+                alt="Есенно цвете в гората край с. Голяма Желязна"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-mushrooms"
+              data-image="assets/images/gallery-15.webp"
+              data-placeholder="from-sage-200 to-sage-300"
+              aria-label="Преглед: Гъби"
+            >
+              <img
+                src="assets/images/gallery-15.webp"
+                alt="Набрани гъби от поляните около с. Голяма Желязна"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-horses"
+              data-image="assets/images/gallery-16.webp"
+              data-placeholder="from-sage-200 to-sage-300"
+              aria-label="Преглед: Коне"
+            >
+              <img
+                src="assets/images/gallery-16.webp"
+                alt="Коне на паша сред дърветата край с. Голяма Желязна"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-fishing"
+              data-image="assets/images/gallery-17.webp"
+              data-placeholder="from-sage-200 to-sage-300"
+              aria-label="Преглед: Риболов"
+            >
+              <img
+                src="assets/images/gallery-17.webp"
+                alt="Риболов на язовир Сопот"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" data-featured class="gallery-item reveal overflow-hidden rounded-sm aspect-[4/3] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
+              data-od-id="gallery-item-dam-sunset"
+              data-image="assets/images/gallery-18.webp"
+              data-placeholder="from-sage-200 to-sage-300"
+              aria-label="Преглед: Залез над язовира"
+            >
+              <img
+                src="assets/images/gallery-18.webp"
+                alt="Залез над язовир Сопот"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                class="absolute inset-0 bg-charcoal-900/10 group-hover:bg-charcoal-900/5 transition-colors"
+              ></div>
+              <span
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/80 text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              data-cat="around" class="gallery-item reveal overflow-hidden rounded-sm aspect-[3/4] relative cursor-pointer text-left group border-0 bg-transparent p-0 w-full"
               data-od-id="gallery-item-autumn-road"
               data-image="assets/images/gallery-20.webp"
               data-placeholder="from-sage-200 to-sage-300"
@@ -2382,7 +2397,8 @@
           slides.forEach((slide, i) =>
             slide.classList.toggle("active", i === current)
           );
-          counter.textContent = current + 1 + " / " + items.length;
+          const vis = visibleIdx();
+          counter.textContent = vis.indexOf(current) + 1 + " / " + vis.length;
         }
 
         function open(index) {
@@ -2407,8 +2423,17 @@
           else if (items[current]) items[current].focus();
         }
 
+        function visibleIdx() {
+          const v = [];
+          items.forEach((it, i) => { if (!it.classList.contains("is-filtered")) v.push(i); });
+          return v.length ? v : items.map((_, i) => i);
+        }
+
         function go(delta) {
-          current = (current + delta + items.length) % items.length;
+          const vis = visibleIdx();
+          let pos = vis.indexOf(current);
+          if (pos < 0) pos = 0;
+          current = vis[(pos + delta + vis.length) % vis.length];
           paint();
         }
 
@@ -2486,19 +2511,63 @@
       })();
     </script>
   <script>
-      (function initGalleryToggle() {
+      (function initGalleryFilter() {
         var grid = document.getElementById("gallery-grid");
         var btn = document.getElementById("gallery-toggle");
-        if (!grid || !btn) return;
-        var total = grid.querySelectorAll(".gallery-item").length;
-        btn.textContent = "Покажи всички " + total + " снимки";
-        btn.addEventListener("click", function () {
-          var open = grid.classList.toggle("is-expanded");
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-          btn.textContent = open ? "Покажи по-малко" : "Покажи всички " + total + " снимки";
-          if (!open) grid.scrollIntoView({ behavior: "smooth", block: "start" });
-          grid.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".gallery-tab"));
+        if (!grid) return;
+        var items = Array.prototype.slice.call(grid.querySelectorAll(".gallery-item"));
+        var mq = window.matchMedia("(min-width: 768px)");
+        var filter = "all";
+        var expanded = false;
+
+        function render(animate) {
+          var cols = mq.matches ? 4 : 2;
+          var limit = mq.matches ? 9 : 5;
+          var inCat = items.filter(function (it) {
+            return filter === "all" || it.dataset.cat === filter;
+          });
+          var collapse = filter === "all" && !expanded;
+          var shown = collapse
+            ? inCat.filter(function (it) { return it.hasAttribute("data-featured"); }).slice(0, limit)
+            : inCat;
+          items.forEach(function (it) {
+            it.classList.toggle("is-filtered", inCat.indexOf(it) === -1);
+            it.classList.toggle("is-collapsed", inCat.indexOf(it) !== -1 && shown.indexOf(it) === -1);
+            it.classList.remove("g-big", "g-wide", "is-entering");
+            it.classList.add("visible");
+          });
+          if (shown.length > 2) shown[0].classList.add("g-big");
+          var cells = (shown.length > 2 ? 4 : 0) + shown.length - (shown.length > 2 ? 1 : 0);
+          var extra = (cols - (cells % cols)) % cols;
+          for (var i = shown.length - 1; extra > 0 && i > 0; i--, extra--) shown[i].classList.add("g-wide");
+          if (animate) shown.forEach(function (it) { void it.offsetWidth; it.classList.add("is-entering"); });
+          if (btn) {
+            btn.parentNode.hidden = filter !== "all";
+            btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+            btn.textContent = expanded ? "Покажи по-малко" : "Покажи всички " + items.length + " снимки";
+          }
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            filter = tab.dataset.filter;
+            expanded = false;
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.classList.toggle("is-active", on);
+              t.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            render(true);
+          });
         });
+        if (btn) btn.addEventListener("click", function () {
+          expanded = !expanded;
+          render(true);
+          if (!expanded) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        if (mq.addEventListener) mq.addEventListener("change", function () { render(false); });
+        render(false);
       })();
     </script>
   </body>
