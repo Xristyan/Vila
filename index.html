@@ -827,7 +827,13 @@
       .price-card { grid-template-columns: 1.25fr 1fr !important; }
       .price-card .btn-main { white-space: nowrap; padding: 0 1.2rem; justify-content: center; text-align: center; }
       .price-card .price-list li { white-space: nowrap; font-size: .95rem; }
-      .contact-value.contact-email { font-size: clamp(1.1rem, 2vw, 1.45rem); word-break: break-all; }
+      /* Email row: selectable + copy */
+      .contact-value.contact-email { font-family: inherit; font-size: 1rem; letter-spacing: .01em; word-break: break-all; user-select: all; -webkit-user-select: all; cursor: text; }
+      .contact-row-email:hover .contact-value { color: inherit; }
+      .contact-actions { display: inline-flex; gap: 1.1rem; align-items: baseline; }
+      .copy-email { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+      .copy-email:hover, .contact-actions a:hover { border-bottom-color: #c9ab78; }
+      .copy-email.is-copied { color: #e8dfcd; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -2362,11 +2368,14 @@
               <span class="contact-value font-serif">+359 889 869 790</span>
               <span class="contact-action">Обадете се</span>
             </a>
-            <a href="mailto:renetapetrova050@gmail.com" class="contact-row">
+            <div class="contact-row contact-row-email">
               <span class="contact-label">Имейл</span>
-              <span class="contact-value contact-email">renetapetrova050@gmail.com</span>
-              <span class="contact-action">Пишете ни</span>
-            </a>
+              <span class="contact-value contact-email" id="contact-email">renetapetrova050@gmail.com</span>
+              <span class="contact-actions">
+                <button type="button" class="contact-action copy-email" data-email="renetapetrova050@gmail.com">Копирай</button>
+                <a href="mailto:renetapetrova050@gmail.com" class="contact-action">Пишете ни</a>
+              </span>
+            </div>
             <a href="https://www.google.com/maps?q=42.99318664493736,24.4613564223812" target="_blank" rel="noopener" class="contact-row">
               <span class="contact-label">Адрес</span>
               <span class="contact-value contact-address">с. Голяма Желязна, община Троян, област Ловеч</span>
@@ -2783,6 +2792,28 @@
         });
         if (mq.addEventListener) mq.addEventListener("change", function () { render(false); });
         render(false);
+      })();
+    </script>
+  <script>
+      (function initCopyEmail() {
+        document.querySelectorAll(".copy-email").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var email = btn.getAttribute("data-email");
+            var done = function () {
+              btn.textContent = "Копирано ✓"; btn.classList.add("is-copied");
+              setTimeout(function () { btn.textContent = "Копирай"; btn.classList.remove("is-copied"); }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(done, function () { fallback(); });
+            } else { fallback(); }
+            function fallback() {
+              var t = document.createElement("textarea"); t.value = email; t.setAttribute("readonly", "");
+              t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+              try { document.execCommand("copy"); done(); } catch (e) {}
+              document.body.removeChild(t);
+            }
+          });
+        });
       })();
     </script>
   </body>
