@@ -695,6 +695,18 @@
       #header.is-scrolled .header-cta:hover { color: #15231d; border-color: #c9ab78; }
       #mobile-menu a { color: rgba(232,223,205,.9) !important; }
       .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem) !important; line-height: 1.02 !important; max-width: 20ch; }
+      /* Same warm cream on the hero and the header */
+      .hero-title, .hero-facts dd, .btn-quiet, .hero-arrow { color: var(--cream-text) !important; }
+      .hero-sub { color: rgba(232,223,205,.88) !important; }
+      .hero-facts dt { color: rgba(232,223,205,.62) !important; }
+      .btn-quiet { border-bottom-color: rgba(232,223,205,.5); }
+      .hero-arrow { border-color: rgba(232,223,205,.35); }
+      .hero-dots .carousel-dot-inner { background: rgba(232,223,205,.3) !important; }
+      .hero-dots .carousel-dot-inner::after { background: var(--cream-text); }
+      #header-bar > a[data-od-id="site-logo"], #header-bar ul a, #header-bar ul a:hover, #mobile-menu-btn { color: var(--cream-text) !important; }
+      #header-bar ul { color: var(--cream-text) !important; }
+      .header-cta { color: var(--cream-text); border-color: rgba(232,223,205,.5); }
+      .header-cta:hover { color: #15231d; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
