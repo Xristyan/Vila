@@ -808,6 +808,13 @@
       .price-card .price-list svg { color: #8a6a3a; }
       .price-card .btn-main { background: var(--pine) !important; color: var(--cream-text) !important; border-radius: 2px !important; }
       .price-card .btn-main:hover { background: var(--pine-deep) !important; transform: none; }
+      /* Smaller pricing card */
+      .price-card { max-width: 44rem !important; width: 100%; gap: 2rem !important; padding: clamp(1.75rem, 3vw, 2.4rem) !important; }
+      .price-card .price-amount { font-size: clamp(3.6rem, 6vw, 4.6rem) !important; }
+      .price-side { padding-left: 2rem; }
+      .price-roof { width: 2.2rem; margin-bottom: .6rem; }
+      .price-card .price-label { font-size: 1.2rem; }
+      @media (max-width: 760px) { .price-side { padding-left: 0; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
