@@ -707,6 +707,11 @@
       #header-bar ul { color: var(--cream-text) !important; }
       .header-cta { color: var(--cream-text); border-color: rgba(232,223,205,.5); }
       .header-cta:hover { color: #15231d; }
+      /* About: gold brand line, aligned photos */
+      .brand-mark { text-align: center; margin: 0 0 3.5rem; color: #c9ab78; font-size: clamp(.95rem, 1.4vw, 1.15rem); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; font-feature-settings: normal; }
+      @media (min-width: 768px) { .brand-mark { margin-bottom: 5rem; } }
+      .amenity:nth-child(even) { margin-top: 0 !important; }
+      .amenity-img { border-radius: 8px !important; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -909,6 +914,7 @@
       <!-- ========== ABOUT / FEATURES ========== -->
       <section id="about" class="py-24 md:py-32 px-6">
         <div class="mx-auto max-w-7xl">
+          <p class="brand-mark font-serif">При Братя Коцеви · язовир Сопот</p>
           <div class="intro-split mb-16 md:mb-24">
             <h2 class="font-serif section-title">Почивка край язовир Сопот</h2>
             <p class="intro-text">
@@ -933,21 +939,21 @@
               </figcaption>
             </figure>
             <figure class="amenity" data-od-id="amenity-fireplace">
-              <div class="amenity-img"><img src="assets/images/gallery-19.webp" alt="Огън в камината във вилата" style="object-position:50% 40%" loading="lazy" decoding="async" /></div>
+              <div class="amenity-img"><img src="assets/images/amenity-fireplace.webp" alt="Огън в камината, на преден план съд със сухи клонки и шипки" style="object-position:55% 50%" loading="lazy" decoding="async" /></div>
               <figcaption>
                 <h3 class="font-serif">Камина</h3>
                 <p>Каменно огнище, което създава топла и уютна атмосфера за незабравими вечери край огъня, споделени с близки и приятели.</p>
               </figcaption>
             </figure>
             <figure class="amenity" data-od-id="amenity-jacuzzi">
-              <div class="amenity-img"><img src="assets/images/hero-villa-exterior.webp" alt="Външното джакузи пред къщите" style="object-position:78% 70%" loading="lazy" decoding="async" /></div>
+              <div class="amenity-img"><img src="assets/images/amenity-jacuzzi-garden.webp" alt="Джакузито в двора на залез, с гледка към язовира" style="object-position:30% 60%" loading="lazy" decoding="async" /></div>
               <figcaption>
                 <h3 class="font-serif">Частно джакузи</h3>
                 <p>Външно джакузи, където можете да се отпуснете под звездите и да се насладите на тишината и спокойствието на природата.</p>
               </figcaption>
             </figure>
             <figure class="amenity" data-od-id="amenity-wifi">
-              <div class="amenity-img"><img src="assets/images/hero-livingroom.webp" alt="Дневната с камина и голяма маса" style="object-position:35% 55%" loading="lazy" decoding="async" /></div>
+              <div class="amenity-img"><img src="assets/images/amenity-lake-trees.webp" alt="Язовир Сопот, погледнат през дърветата" style="object-position:50% 50%" loading="lazy" decoding="async" /></div>
               <figcaption>
                 <h3 class="font-serif">Високоскоростен Wi-Fi</h3>
                 <p>Останете свързани с всичко важно, дори когато сте далеч от града — бърза и надеждна връзка за спокойна работа от разстояние, филми и уютни вечери сред природата.</p>
