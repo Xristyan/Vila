@@ -493,19 +493,40 @@
       .footer-dark { background: #15231d; border-color: rgba(235,228,214,.1) !important; }
       .footer-dark, .footer-dark .text-charcoal-500 { color: rgba(235,228,214,.6) !important; }
       .footer-dark .text-charcoal-800 { color: #faf8f3 !important; }
-      /* Full-width blurred header */
+      /* Modern header: transparent over hero, frosted pine on scroll */
       #header nav { max-width: none !important; padding: 0 !important; }
-      #header-bar { margin-top: 0 !important; border-radius: 0 !important; border-width: 0 0 1px 0 !important; border-color: rgba(235,228,214,.10) !important;
-        background: rgba(21,35,29,.8) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-        padding-top: 1.1rem !important; padding-bottom: 1.1rem !important;
-        padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important; padding-right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important; }
-      #mobile-menu { margin: 0 !important; border-radius: 0 !important; }
-      #header-bar > a { color: #faf8f3 !important; }
-      #header-bar ul { color: rgba(250,248,243,.86) !important; }
-      #header-bar ul a:hover { color: #e2d1b0 !important; }
+      #header-bar {
+        margin-top: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
+        background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+        padding-top: 1.6rem !important; padding-bottom: 1.6rem !important;
+        padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important; padding-right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important;
+        transition: background-color .4s ease, padding .4s ease, border-color .4s ease, -webkit-backdrop-filter .4s ease, backdrop-filter .4s ease;
+        border-bottom: 1px solid transparent !important;
+      }
+      #header::before { content: ""; position: absolute; inset: 0 0 -40px 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,16,13,.45), rgba(10,16,13,0)); transition: opacity .4s ease; }
+      #header.is-scrolled::before { opacity: 0; }
+      #header.is-scrolled #header-bar {
+        background: rgba(21,35,29,.72) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+        padding-top: .85rem !important; padding-bottom: .85rem !important; border-bottom-color: rgba(201,171,120,.22) !important;
+      }
+      #header-bar > a[data-od-id="site-logo"] { color: #faf8f3 !important; font-weight: 500 !important; letter-spacing: .01em; }
+      #header-bar ul { color: rgba(250,248,243,.88) !important; text-transform: uppercase; letter-spacing: .16em; font-size: 11.5px !important; gap: 2.25rem !important; }
+      #header-bar ul a { position: relative; color: inherit !important; }
+      #header-bar ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #c9ab78; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+      #header-bar ul a:hover::after, #header-bar ul a:focus-visible::after { transform: scaleX(1); }
+      #header-bar ul a:hover { color: #faf8f3 !important; }
+      .header-cta { display: none; }
+      @media (min-width: 768px) {
+        #header-bar { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; }
+        #header-bar ul { order: 1; justify-self: start; }
+        #header-bar > a[data-od-id="site-logo"] { order: 2; justify-self: center; font-size: 1.7rem !important; }
+        .header-cta { order: 3; justify-self: end; display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.4rem; border: 1px solid rgba(250,248,243,.55); color: #faf8f3;
+          font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; border-radius: 2px; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+        .header-cta:hover { background: #c9ab78; border-color: #c9ab78; color: #15231d; }
+      }
       #mobile-menu-btn { color: #faf8f3 !important; }
       #mobile-menu-btn:hover { background: rgba(250,248,243,.08) !important; }
-      #mobile-menu { background: rgba(21,35,29,.9) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: rgba(235,228,214,.10) !important; }
+      #mobile-menu { margin: 0 !important; border-radius: 0 !important; background: rgba(21,35,29,.92) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-color: rgba(201,171,120,.22) !important; }
       #mobile-menu a { color: rgba(250,248,243,.9) !important; }
       #mobile-menu a:hover { color: #e2d1b0 !important; background: rgba(250,248,243,.06) !important; }
 
@@ -579,6 +600,7 @@
               >
             </li>
           </ul>
+          <a href="#contact" class="header-cta">Резервирайте</a>
           <!-- Mobile menu button -->
           <button
             id="mobile-menu-btn"
@@ -2553,6 +2575,16 @@
           },
           { passive: true }
         );
+      })();
+    </script>
+    <script>
+      (function () {
+        var h = document.getElementById("header");
+        if (!h) return;
+        var on = function () { h.classList.toggle("is-scrolled", window.scrollY > 40 || document.body.classList.contains("menu-open")); };
+        on(); window.addEventListener("scroll", on, { passive: true });
+        var b = document.getElementById("mobile-menu-btn");
+        if (b) b.addEventListener("click", function () { setTimeout(function () { h.classList.toggle("is-scrolled", window.scrollY > 40 || b.getAttribute("aria-expanded") === "true"); }, 0); });
       })();
     </script>
   </body>
