@@ -827,6 +827,10 @@
       .price-card { grid-template-columns: 1.25fr 1fr !important; }
       .price-card .btn-main { white-space: nowrap; padding: 0 1.2rem; justify-content: center; text-align: center; }
       .price-card .price-list li { white-space: nowrap; font-size: .95rem; }
+      /* Logo: roof, small "при", name */
+      .logo-pri { display: block; font-size: .5em; font-style: italic; font-weight: 500; letter-spacing: .08em; line-height: 1; margin: -.05rem 0 .15rem; color: #c9ab78; }
+      .logo-name { display: block; line-height: 1; }
+      #header.is-scrolled .logo-pri { margin-bottom: .1rem; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -852,7 +856,7 @@
             data-od-id="site-logo"
             class="font-serif text-2xl font-semibold tracking-tight text-charcoal-900"
           >
-            <svg class="logo-roof" viewBox="40 20 870 245" fill="none" aria-hidden="true"><path d="M62 247 L472 38 L888 247 M752 112 V40 H823 V158" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>При Братя Коцеви</span>
+            <svg class="logo-roof" viewBox="40 20 870 245" fill="none" aria-hidden="true"><path d="M62 247 L472 38 L888 247 M752 112 V40 H823 V158" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-pri">при</span><span class="logo-name">Братя Коцеви</span>
           </a>
           <ul
             class="hidden md:flex items-center gap-8 text-sm font-medium btn-label text-charcoal-700"
