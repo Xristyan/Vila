@@ -724,6 +724,25 @@
       .amenity h3 { margin: 0 0 .5rem !important; font-size: 1.45rem !important; }
       .amenity p { font-size: .9rem !important; line-height: 1.65 !important; }
       @media (prefers-reduced-motion: reduce) { .amenity, .amenity-img img { transition: none; } .amenity:hover { transform: none; } }
+      /* Photos on their own, amenity cards below */
+      .amenity-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+      .amenity-photo { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; background: #24382e; }
+      .amenity-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .feature-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+      .feature-card { padding: 1.6rem 1.5rem 1.7rem; border: 1px solid rgba(232,223,205,.12); border-radius: 12px; background: linear-gradient(180deg, rgba(235,228,214,.06), rgba(235,228,214,.02)); transition: border-color .3s ease; }
+      .feature-card:hover { border-color: rgba(201,171,120,.45); }
+      .feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid rgba(201,171,120,.55); color: #c9ab78; }
+      .feature-icon svg { width: 1.25rem; height: 1.25rem; }
+      .feature-card h3 { margin: 1.25rem 0 .5rem; font-size: 1.45rem; line-height: 1.15; font-weight: 500; color: var(--cream-text); }
+      .feature-card p { font-size: .9rem; line-height: 1.65; color: rgba(222,212,192,.72); }
+      @media (max-width: 1023px) {
+        .amenity-photos { grid-template-columns: repeat(4, 70%); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: 0 1.5rem .5rem; scrollbar-width: none; }
+        .amenity-photos::-webkit-scrollbar { display: none; }
+        .amenity-photo { scroll-snap-align: start; }
+        .feature-cards { grid-template-columns: 1fr 1fr; }
+      }
+      @media (min-width: 640px) and (max-width: 1023px) { .amenity-photos { grid-template-columns: repeat(4, 40%); } }
+      @media (max-width: 560px) { .feature-cards { grid-template-columns: 1fr; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -942,35 +961,33 @@
             </p>
           </div>
 
-          <div class="amenities" data-od-id="amenity-cards">
-            <figure class="amenity" data-od-id="amenity-mountain-view">
-              <div class="amenity-img"><img src="assets/images/gallery-17.webp" alt="Брегът на язовир Сопот" style="object-position:50% 60%" loading="lazy" decoding="async" /></div>
-              <figcaption>
-                <h3 class="font-serif">Гледка към язовира</h3>
-                <p>Панорамни прозорци разкриват прекрасна гледка към язовира и заобикалящата го гора, превръщайки природата в част от преживяването във всяка стая.</p>
-              </figcaption>
-            </figure>
-            <figure class="amenity" data-od-id="amenity-fireplace">
-              <div class="amenity-img"><img src="assets/images/amenity-fireplace.webp" alt="Огън в камината, на преден план съд със сухи клонки и шипки" style="object-position:55% 50%" loading="lazy" decoding="async" /></div>
-              <figcaption>
-                <h3 class="font-serif">Камина</h3>
-                <p>Каменно огнище, което създава топла и уютна атмосфера за незабравими вечери край огъня, споделени с близки и приятели.</p>
-              </figcaption>
-            </figure>
-            <figure class="amenity" data-od-id="amenity-jacuzzi">
-              <div class="amenity-img"><img src="assets/images/amenity-jacuzzi-garden.webp" alt="Джакузито в двора на залез, с гледка към язовира" style="object-position:30% 60%" loading="lazy" decoding="async" /></div>
-              <figcaption>
-                <h3 class="font-serif">Частно джакузи</h3>
-                <p>Външно джакузи, където можете да се отпуснете под звездите и да се насладите на тишината и спокойствието на природата.</p>
-              </figcaption>
-            </figure>
-            <figure class="amenity" data-od-id="amenity-wifi">
-              <div class="amenity-img"><img src="assets/images/amenity-lake-trees.webp" alt="Язовир Сопот, погледнат през дърветата" style="object-position:50% 50%" loading="lazy" decoding="async" /></div>
-              <figcaption>
-                <h3 class="font-serif">Високоскоростен Wi-Fi</h3>
-                <p>Останете свързани с всичко важно, дори когато сте далеч от града — бърза и надеждна връзка за спокойна работа от разстояние, филми и уютни вечери сред природата.</p>
-              </figcaption>
-            </figure>
+          <div class="amenity-photos" data-od-id="amenity-photos">
+            <figure class="amenity-photo"><img src="assets/images/gallery-17.webp" alt="Брегът на язовир Сопот" style="object-position:50% 60%" loading="lazy" decoding="async" /></figure>
+            <figure class="amenity-photo"><img src="assets/images/amenity-fireplace.webp" alt="Огън в камината, на преден план съд със сухи клонки и шипки" style="object-position:55% 50%" loading="lazy" decoding="async" /></figure>
+            <figure class="amenity-photo"><img src="assets/images/amenity-jacuzzi-garden.webp" alt="Джакузито в двора на залез, с гледка към язовира" style="object-position:30% 60%" loading="lazy" decoding="async" /></figure>
+            <figure class="amenity-photo"><img src="assets/images/amenity-lake-trees.webp" alt="Язовир Сопот, погледнат през дърветата" style="object-position:50% 50%" loading="lazy" decoding="async" /></figure>
+          </div>
+          <div class="feature-cards" data-od-id="amenity-cards">
+            <div class="feature-card" data-od-id="amenity-mountain-view">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l9-12 4 6 3-4 5 10H3z"/></svg></span>
+              <h3 class="font-serif">Гледка към язовира</h3>
+              <p>Панорамни прозорци разкриват прекрасна гледка към язовира и заобикалящата го гора, превръщайки природата в част от преживяването във всяка стая.</p>
+            </div>
+            <div class="feature-card" data-od-id="amenity-fireplace">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
+              <h3 class="font-serif">Камина</h3>
+              <p>Каменно огнище, което създава топла и уютна атмосфера за незабравими вечери край огъня, споделени с близки и приятели.</p>
+            </div>
+            <div class="feature-card" data-od-id="amenity-jacuzzi">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 01-5 5H9a5 5 0 01-5-5v-3zM7 9c0-1.5 1-1.5 1-3M11 9c0-1.5 1-1.5 1-3M15 9c0-1.5 1-1.5 1-3"/></svg></span>
+              <h3 class="font-serif">Частно джакузи</h3>
+              <p>Външно джакузи, където можете да се отпуснете под звездите и да се насладите на тишината и спокойствието на природата.</p>
+            </div>
+            <div class="feature-card" data-od-id="amenity-wifi">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071a10 10 0 0114.142 0M1.394 9.393a15 15 0 0121.212 0"/></svg></span>
+              <h3 class="font-serif">Високоскоростен Wi-Fi</h3>
+              <p>Останете свързани с всичко важно, дори когато сте далеч от града — бърза и надеждна връзка за спокойна работа от разстояние, филми и уютни вечери сред природата.</p>
+            </div>
           </div>
         </div>
       </section>
