@@ -794,6 +794,20 @@
         .price-side { padding-left: 0; padding-top: 1.75rem; border-left: 0; border-top: 1px solid rgba(232,223,205,.14); }
       }
       .photo-band::after { background: linear-gradient(180deg, rgba(21,35,29,0) 60%, rgba(21,35,29,.35) 100%) !important; }
+      /* Pricing v4: matches the site (paper, hairlines, serif, brass) */
+      .price-card { background: #faf8f3 !important; color: var(--ink); border: 1px solid rgba(28,47,38,.22) !important; border-radius: 4px !important;
+        box-shadow: 0 30px 60px -45px rgba(23,28,26,.45) !important; outline: 1px solid rgba(176,141,87,.45); outline-offset: -10px; }
+      .price-card::after { display: none !important; }
+      .price-roof { width: 2.6rem; height: auto; color: #b08d57; margin-bottom: .9rem; }
+      .price-card .price-label { padding: 0; border: 0; border-radius: 0; margin: 0 0 .25rem; font-family: "Cormorant Garamond", Georgia, serif; font-feature-settings: normal; font-style: italic; font-size: 1.35rem; letter-spacing: 0; color: #8a6a3a; }
+      .price-card .price-amount { color: var(--ink); }
+      .price-card .price-unit { color: var(--muted); }
+      .price-card .price-note { color: var(--ink); font-weight: 500; }
+      .price-side { border-left-color: rgba(23,28,26,.14) !important; border-top-color: rgba(23,28,26,.14) !important; }
+      .price-card .price-list li { color: #2c322e; }
+      .price-card .price-list svg { color: #8a6a3a; }
+      .price-card .btn-main { background: var(--pine) !important; color: var(--cream-text) !important; border-radius: 2px !important; }
+      .price-card .btn-main:hover { background: var(--pine-deep) !important; transform: none; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -2285,6 +2299,7 @@
 
           <div class="price-card">
             <div class="price-main">
+              <svg class="price-roof" viewBox="40 20 870 245" fill="none" aria-hidden="true"><path d="M62 247 L472 38 L888 247 M752 112 V40 H823 V158" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <p class="price-label">Престой</p>
               <div class="price-head">
                 <span class="price-amount font-serif">250€</span>
