@@ -712,6 +712,18 @@
       @media (min-width: 768px) { .brand-mark { margin-bottom: 5rem; } }
       .amenity:nth-child(even) { margin-top: 0 !important; }
       .amenity-img { border-radius: 8px !important; }
+      /* Smaller gold line; amenities as cards */
+      .brand-mark { font-size: clamp(.72rem, .95vw, .82rem) !important; letter-spacing: .24em; }
+      .amenities { align-items: stretch; }
+      .amenity { display: flex; flex-direction: column; padding: .6rem; background: linear-gradient(180deg, rgba(235,228,214,.06), rgba(235,228,214,.025)); border: 1px solid rgba(232,223,205,.12); border-radius: 14px; transition: border-color .35s ease, background-color .35s ease, transform .35s ease; }
+      .amenity:hover { border-color: rgba(201,171,120,.45); transform: translateY(-3px); }
+      .amenity-img { aspect-ratio: 4 / 3.4 !important; border-radius: 9px !important; }
+      .amenity-img img { transition: transform .8s ease; }
+      .amenity:hover .amenity-img img { transform: scale(1.04); }
+      .amenity figcaption { padding: 1.1rem .7rem .9rem; }
+      .amenity h3 { margin: 0 0 .5rem !important; font-size: 1.45rem !important; }
+      .amenity p { font-size: .9rem !important; line-height: 1.65 !important; }
+      @media (prefers-reduced-motion: reduce) { .amenity, .amenity-img img { transition: none; } .amenity:hover { transform: none; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
