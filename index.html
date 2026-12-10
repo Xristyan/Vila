@@ -834,6 +834,19 @@
       .copy-email { background: none; border: 0; border-bottom: 1px solid transparent; padding: 0; cursor: pointer; font-family: inherit; font-size: 13px; line-height: inherit; color: #c9ab78; }
       .copy-email:hover, .contact-actions a:hover { border-bottom-color: #c9ab78; }
       .copy-email.is-copied { color: #e8dfcd; }
+      /* Mobile & tablet hero: no facts, smaller text */
+      @media (max-width: 1023px) {
+        .hero-facts { display: none !important; }
+        .hero-bar { border-top: 0; padding: .5rem 0 1.1rem; }
+        .hero-controls { justify-content: space-between; width: 100%; }
+        .hero-title { font-size: clamp(1.6rem, 6.2vw, 2.4rem) !important; }
+        .hero-sub { font-size: .9rem; margin-top: .9rem; line-height: 1.55; max-width: 26rem; }
+        .hero-actions { margin-top: 1.25rem; gap: .9rem 1.4rem; }
+        .hero-actions .btn-main { min-height: 2.6rem; padding: 0 1.2rem; font-size: 13.5px; }
+        .hero-actions .btn-quiet { font-size: 13.5px; }
+        .hero-inner { padding-bottom: .5rem; }
+        .hero-arrow { width: 2.4rem; height: 2.4rem; }
+      }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
