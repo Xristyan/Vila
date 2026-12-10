@@ -749,6 +749,9 @@
       .feature-card .feature-icon { grid-row: 1 / span 2; }
       .feature-card h3 { margin: .15rem 0 .4rem !important; }
       @media (max-width: 560px) { .feature-card { column-gap: 1rem; padding: 1.25rem !important; } }
+      /* Amenity cards 2 x 2 */
+      .feature-cards { grid-template-columns: 1fr 1fr !important; max-width: 64rem; gap: 1rem !important; }
+      @media (max-width: 760px) { .feature-cards { grid-template-columns: 1fr !important; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
