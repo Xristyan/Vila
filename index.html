@@ -815,6 +815,15 @@
       .price-roof { width: 2.2rem; margin-bottom: .6rem; }
       .price-card .price-label { font-size: 1.2rem; }
       @media (max-width: 760px) { .price-side { padding-left: 0; } }
+      /* Even smaller pricing card */
+      .price-card { max-width: 38rem !important; gap: 1.6rem !important; padding: clamp(1.5rem, 2.6vw, 2rem) !important; }
+      .price-card .price-amount { font-size: clamp(3rem, 5vw, 3.8rem) !important; }
+      .price-side { padding-left: 1.6rem; }
+      .price-roof { width: 1.9rem; }
+      .price-card .price-label { font-size: 1.1rem; }
+      .price-card .price-note { font-size: .95rem; margin-top: .75rem; }
+      .price-card .btn-main { min-height: 3rem; font-size: 14px; }
+      @media (max-width: 760px) { .price-side { padding-left: 0; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -2301,7 +2310,6 @@
         <div class="mx-auto max-w-7xl pricing-grid">
           <div class="pricing-copy">
             <h2 class="font-serif section-title">Пакет за престой</h2>
-            <p>Прозрачни цени за всеки вид почивка край язовир Сопот.</p>
           </div>
 
           <div class="price-card">
