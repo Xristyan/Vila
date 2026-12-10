@@ -773,6 +773,26 @@
       .pricing-grid { grid-template-columns: 1fr !important; justify-items: center; text-align: center; gap: 2.5rem !important; }
       .pricing-copy > p { margin-left: auto; margin-right: auto; }
       .price-card { width: 100%; max-width: 30rem; text-align: left; }
+      /* Pricing v3: dark pine card */
+      .pricing-grid { max-width: 60rem !important; }
+      .price-card { position: relative; overflow: hidden; max-width: none !important; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center;
+        padding: clamp(2rem, 4vw, 3.25rem) !important; background: radial-gradient(120% 140% at 0% 0%, #2a4436 0%, #1c2f26 55%, #15231d 100%) !important;
+        border: 1px solid rgba(201,171,120,.35) !important; border-radius: 22px !important; box-shadow: 0 40px 80px -40px rgba(21,35,29,.6) !important; color: var(--cream-text); }
+      .price-card::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 18rem; height: 18rem; border-radius: 999px; background: radial-gradient(circle, rgba(201,171,120,.22), rgba(201,171,120,0) 70%); pointer-events: none; }
+      .price-card .price-label { display: inline-block; margin: 0 0 1.25rem; padding: .35rem .85rem; border: 1px solid rgba(201,171,120,.5); border-radius: 999px; color: #c9ab78; font-size: 12.5px; letter-spacing: .04em; }
+      .price-card .price-amount { color: var(--cream-text); font-size: clamp(4.5rem, 9vw, 6.5rem); }
+      .price-card .price-unit { color: rgba(232,223,205,.65); }
+      .price-card .price-note { color: var(--cream-text); font-weight: 500; margin-top: 1rem; }
+      .price-side { position: relative; z-index: 1; padding-left: 2.5rem; border-left: 1px solid rgba(232,223,205,.14); }
+      .price-card .price-list { margin: 0 0 1.75rem; border-top: 0; }
+      .price-card .price-list li { border-bottom: 0; color: rgba(232,223,205,.85); font-size: 1rem; padding: 0; }
+      .price-card .price-list svg { color: #c9ab78; }
+      .price-card .btn-main { background: #c9ab78 !important; color: #15231d !important; border-radius: 12px; min-height: 3.4rem; transition: background-color .3s ease, transform .3s ease; }
+      .price-card .btn-main:hover { background: #d8bf93 !important; transform: translateY(-2px); }
+      @media (max-width: 760px) {
+        .price-card { grid-template-columns: 1fr; gap: 1.75rem; }
+        .price-side { padding-left: 0; padding-top: 1.75rem; border-left: 0; border-top: 1px solid rgba(232,223,205,.14); }
+      }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -2263,16 +2283,20 @@
           </div>
 
           <div class="price-card">
-            <p class="price-label">Престой</p>
-            <div class="price-head">
-              <span class="price-amount font-serif">250€</span>
-              <span class="price-unit">/ нощувка</span>
+            <div class="price-main">
+              <p class="price-label">Престой</p>
+              <div class="price-head">
+                <span class="price-amount font-serif">250€</span>
+                <span class="price-unit">/ нощувка</span>
+              </div>
+              <p class="price-note">Цена за цялата вила – до 10 гости</p>
             </div>
-            <p class="price-note">Цена за цялата вила – до 10 гости</p>
-            <ul class="price-list">
+            <div class="price-side">
+              <ul class="price-list">
                   <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Всички удобства включени</li>
-            </ul>
-            <a href="#contact" class="btn-main btn-interactive w-full">Проверете наличност</a>
+              </ul>
+              <a href="#contact" class="btn-main btn-interactive w-full">Проверете наличност</a>
+            </div>
           </div>
         </div>
       </section>
