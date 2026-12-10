@@ -763,6 +763,12 @@
       /* Light sections use the darker beige */
       #guide, #gallery { background: var(--stone) !important; }
       #pricing { border-top: 1px solid rgba(23,28,26,.08); }
+      /* Pricing card: original content, green border */
+      .price-card { border: 2px solid #2f4a3c !important; border-radius: 16px !important; box-shadow: 0 30px 60px -40px rgba(23,28,26,.35); }
+      .price-card .btn-main { border-radius: 10px; }
+      .price-label { font-size: 13px; font-weight: 600; color: #2f4a3c; margin-bottom: .75rem; }
+      .pricing-grid { align-items: center !important; }
+      .photo-band { background-image: url("assets/images/amenity-lake-trees.webp") !important; background-position: center 55% !important; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -2250,12 +2256,10 @@
           <div class="pricing-copy">
             <h2 class="font-serif section-title">Пакет за престой</h2>
             <p>Прозрачни цени за всеки вид почивка край язовир Сопот.</p>
-            <div class="pricing-photo">
-              <img src="assets/images/dining-02.webp" alt="Голямата маса в трапезарията, място за цялата компания" loading="lazy" decoding="async" />
-            </div>
           </div>
 
           <div class="price-card">
+            <p class="price-label">Престой</p>
             <div class="price-head">
               <span class="price-amount font-serif">250€</span>
               <span class="price-unit">/ нощувка</span>
@@ -2263,14 +2267,8 @@
             <p class="price-note">Цена за цялата вила – до 10 гости</p>
             <ul class="price-list">
                   <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Всички удобства включени</li>
-                  <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>4 спални, всяка със своя баня и тераса</li>
-                  <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Джакузи на открито</li>
-                  <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Камина и просторна дневна</li>
-                  <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Кухня с кафе машина</li>
-                  <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Wi-Fi и частен паркинг</li>
             </ul>
             <a href="#contact" class="btn-main btn-interactive w-full">Проверете наличност</a>
-            <p class="price-small">Настаняване от 13:00, напускане до 10:00.</p>
           </div>
         </div>
       </section>
