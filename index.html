@@ -441,6 +441,58 @@
           transition: none;
         }
       }
+
+      /* ===== Premium theme (design A) ===== */
+      body { font-feature-settings: "locl" 0; }
+      .font-serif { font-feature-settings: normal; }
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .rounded-2xl { border-radius: 6px !important; }
+      .rounded-xl { border-radius: 4px !important; }
+      .section-title { letter-spacing: -0.01em; }
+      p.eyebrow { color: #8a6a3a !important; letter-spacing: .24em; font-size: 11px; }
+      p.eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin: -2px 12px 0 0; }
+      .btn-sq { border-radius: 2px !important; text-transform: uppercase; letter-spacing: .16em; font-size: 12px !important; padding: 1rem 2.25rem !important; }
+
+      /* About: editorial intro + hairline list */
+      @media (min-width: 1024px) {
+        .intro-split { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; max-width: none !important; text-align: left !important; align-items: start; }
+        .intro-split > p.eyebrow { grid-column: 1; }
+        .intro-split > h2 { grid-column: 1; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1.05; }
+        .intro-split > p:not(.eyebrow) { grid-column: 2; grid-row: 1 / span 2; font-size: 1.075rem; line-height: 1.85; padding-top: .4rem; }
+      }
+      .feature-list { gap: 0 !important; border-top: 1px solid rgba(28,47,38,.16); }
+      .feature-list > div { background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(28,47,38,.16) !important; border-radius: 0 !important; padding: 2rem .25rem !important; }
+      .feature-list > div > div:first-child { background: transparent !important; border: 1px solid #b08d57; border-radius: 999px !important; color: #8a6a3a !important; }
+      @media (min-width: 768px) {
+        .feature-list { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+      }
+
+      /* Pricing on warm stone */
+      .section-stone { background: #efe9dd; }
+      .section-stone .price-card { background: #faf8f3 !important; border: 1px solid rgba(28,47,38,.18) !important; border-top: 3px solid #b08d57 !important; border-radius: 4px !important; box-shadow: 0 30px 60px -40px rgba(23,28,26,.35) !important; }
+
+      /* Photo band */
+      .photo-band { position: relative; min-height: 70vh; display: flex; align-items: flex-end; background: url("assets/images/gallery-18.webp") center 60% / cover no-repeat; }
+      .photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,35,29,.05) 20%, rgba(21,35,29,.78) 100%); }
+      .photo-band-inner { position: relative; z-index: 2; width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 4.5rem; color: #faf8f3; }
+      .photo-band p.eyebrow { color: #e2d1b0 !important; }
+      .photo-band-text { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.08; max-width: 16ch; margin-top: 1rem; }
+      @media (min-width: 1024px) { .photo-band { background-attachment: fixed; } }
+
+      /* Dark pine contact + footer */
+      .section-dark { background: #1c2f26 !important; color: #ebe4d6; }
+      .section-dark .text-charcoal-900 { color: #faf8f3 !important; }
+      .section-dark .text-charcoal-600, .section-dark .text-charcoal-500 { color: rgba(235,228,214,.72) !important; }
+      .section-dark p.eyebrow { color: #c9ab78 !important; }
+      .section-dark a.group { background: transparent !important; border: 1px solid rgba(235,228,214,.2) !important; border-radius: 4px !important; }
+      .section-dark a.group:hover { border-color: #c9ab78 !important; box-shadow: none !important; }
+      .section-dark a.group:hover .font-serif { color: #e2d1b0 !important; }
+      .footer-dark { background: #15231d; border-color: rgba(235,228,214,.1) !important; }
+      .footer-dark, .footer-dark .text-charcoal-500 { color: rgba(235,228,214,.6) !important; }
+      .footer-dark .text-charcoal-800 { color: #faf8f3 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -622,7 +674,7 @@
           <a
             href="#contact"
             data-od-id="hero-cta"
-            class="reveal visible reveal-delay-3 mt-10 inline-flex items-center justify-center min-h-[2.75rem] rounded-full bg-cream-50/90 px-8 py-3.5 text-sm font-medium btn-label text-charcoal-800 hover:bg-cream-50 transition-colors shadow-lg pointer-events-auto"
+            class="reveal visible reveal-delay-3 mt-10 btn-sq inline-flex items-center justify-center min-h-[2.75rem] rounded-full bg-cream-50/90 px-8 py-3.5 text-sm font-medium btn-label text-charcoal-800 hover:bg-cream-50 transition-colors shadow-lg pointer-events-auto"
           >
             Резервирайте
           </a>
@@ -713,7 +765,7 @@
       <!-- ========== ABOUT / FEATURES ========== -->
       <section id="about" class="py-24 md:py-32 px-6">
         <div class="mx-auto max-w-7xl">
-          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal intro-split">
             <p class="text-sm font-medium uppercase eyebrow text-sage-500 mb-4">
               За вилата
             </p>
@@ -733,7 +785,7 @@
             </p>
           </div>
 
-          <div class="flex flex-col gap-4 w-full" data-od-id="amenity-cards">
+          <div class="feature-list flex flex-col gap-4 w-full" data-od-id="amenity-cards">
             <!-- Mountain View -->
             <div
               class="reveal reveal-delay-1 flex w-full items-start gap-5 md:gap-6 rounded-2xl bg-cream-100/80 border border-cream-200 p-6 md:p-8"
@@ -2019,7 +2071,7 @@
       </div>
 
       <!-- ========== PRICING ========== -->
-      <section id="pricing" class="py-24 md:py-32 px-6">
+      <section id="pricing" class="section-stone py-24 md:py-32 px-6">
         <div class="mx-auto max-w-7xl">
           <div class="text-center max-w-2xl mx-auto mb-16 reveal">
             <p class="text-sm font-medium uppercase eyebrow text-sage-500 mb-4">
@@ -2036,7 +2088,7 @@
           <div class="flex justify-center items-center gap-8">
             <!-- Weekly Stay (featured) -->
             <div
-              class="reveal col-start-2 reveal-delay-2 rounded-2xl border-2 border-sage-400 bg-sage-50/50 p-8 md:p-10 flex flex-col relative shadow-xl shadow-sage-100/60"
+              class="price-card reveal col-start-2 reveal-delay-2 rounded-2xl border-2 border-sage-400 bg-sage-50/50 p-8 md:p-10 flex flex-col relative shadow-xl shadow-sage-100/60"
             >
               <!-- <span
                 class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sage-500 text-cream-50 text-xs font-medium uppercase eyebrow px-4 py-1 rounded-full whitespace-nowrap"
@@ -2072,7 +2124,7 @@
               </ul>
               <a
                 href="#contact"
-                class="btn-interactive block text-center rounded-full bg-sage-600 px-6 py-3 min-h-[2.75rem] text-sm font-medium btn-label text-cream-50 hover:bg-sage-700 transition-colors"
+                class="btn-sq btn-interactive block text-center rounded-full bg-sage-600 px-6 py-3 min-h-[2.75rem] text-sm font-medium btn-label text-cream-50 hover:bg-sage-700 transition-colors"
                 >Проверете наличност</a
               >
             </div>
@@ -2081,7 +2133,14 @@
       </section>
 
       <!-- ========== CONTACT ========== -->
-      <section id="contact" class="py-24 md:py-32 px-6 bg-cream-100/50">
+      <section class="photo-band" aria-label="Залез над язовир Сопот">
+        <div class="photo-band-inner">
+          <p class="text-sm font-medium uppercase eyebrow">Голяма Желязна · язовир Сопот</p>
+          <p class="photo-band-text font-serif">Гора, вода и тишина — на час и половина от София.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="section-dark py-24 md:py-32 px-6 bg-cream-100/50">
         <div class="mx-auto max-w-7xl">
           <div class="text-center max-w-2xl mx-auto mb-14 reveal">
             <p class="text-sm font-medium uppercase eyebrow text-sage-500 mb-4">
@@ -2142,7 +2201,7 @@
     </main>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="py-12 px-6 border-t border-cream-200">
+    <footer class="footer-dark py-12 px-6 border-t border-cream-200">
       <div
         class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-charcoal-500"
       >
