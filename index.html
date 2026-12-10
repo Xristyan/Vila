@@ -493,16 +493,25 @@
       .footer-dark { background: #15231d; border-color: rgba(235,228,214,.1) !important; }
       .footer-dark, .footer-dark .text-charcoal-500 { color: rgba(235,228,214,.6) !important; }
       .footer-dark .text-charcoal-800 { color: #faf8f3 !important; }
-      /* Dark pine header */
-      #header-bar { background: rgba(28,47,38,.92) !important; border-color: rgba(235,228,214,.12) !important; }
-      #header-bar > a { color: #faf8f3 !important; }
-      #header-bar ul { color: rgba(250,248,243,.85) !important; }
-      #header-bar ul a:hover { color: #e2d1b0 !important; }
-      #mobile-menu-btn { color: #faf8f3 !important; }
-      #mobile-menu-btn:hover { background: rgba(250,248,243,.08) !important; }
-      #mobile-menu { background: rgba(28,47,38,.97) !important; border-color: rgba(235,228,214,.12) !important; }
-      #mobile-menu a { color: rgba(250,248,243,.9) !important; }
-      #mobile-menu a:hover { color: #e2d1b0 !important; background: rgba(250,248,243,.06) !important; }
+      /* Full-width blurred header */
+      #header nav { max-width: none !important; padding: 0 !important; }
+      #header-bar { margin-top: 0 !important; border-radius: 0 !important; border-width: 0 0 1px 0 !important; border-color: rgba(28,47,38,.08) !important;
+        background: rgba(250,248,243,.72) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+        padding-top: 1.1rem !important; padding-bottom: 1.1rem !important;
+        padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important; padding-right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) !important; }
+      #mobile-menu { margin: 0 !important; border-radius: 0 !important; }
+
+      /* About section in dark pine */
+      #about { background: #1c2f26; color: #ebe4d6; }
+      #about .text-charcoal-900 { color: #faf8f3 !important; }
+      #about .text-charcoal-600, #about .text-charcoal-500, #about .text-charcoal-700 { color: rgba(235,228,214,.76) !important; }
+      #about p.eyebrow { color: #c9ab78 !important; }
+      #about .feature-list { border-top-color: rgba(235,228,214,.16); }
+      #about .feature-list > div { border-bottom-color: rgba(235,228,214,.16) !important; }
+      #about .feature-list > div > div:first-child { border-color: #c9ab78; color: #c9ab78 !important; }
+      #about .guide-card { background: #faf8f3 !important; border-color: transparent !important; color: #222826; }
+      #about .guide-card .text-charcoal-900 { color: #171c1a !important; }
+      #about .guide-card .text-charcoal-600, #about .guide-card .text-charcoal-500, #about .guide-card .text-charcoal-700 { color: #3f4541 !important; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
@@ -952,7 +961,7 @@
               </header>
 
               <div
-                class="lg:col-span-8 rounded-2xl border border-cream-200 bg-cream-50/60 px-6 md:px-8"
+                class="guide-card lg:col-span-8 rounded-2xl border border-cream-200 bg-cream-50/60 px-6 md:px-8"
               >
                 <details class="group py-5" open data-od-id="guide-setting">
                   <summary
