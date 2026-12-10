@@ -684,6 +684,17 @@
       #about .guide-card { background: #faf8f3 !important; border-color: transparent !important; color: #222826; }
       #about .guide-card .text-charcoal-900 { color: #171c1a !important; }
       #about .guide-card .text-charcoal-600, #about .guide-card .text-charcoal-500, #about .guide-card .text-charcoal-700 { color: #3f4541 !important; }
+      /* Softer warm cream text on pine, smaller hero title */
+      :root { --cream-text: #e8dfcd; }
+      .intro-split .section-title, .amenity h3, .contact-copy .section-title, .contact-row, .footer-logo { color: var(--cream-text) !important; }
+      .intro-text, .amenity p, .contact-copy p:not(.contact-hours) { color: rgba(222,212,192,.74) !important; }
+      .site-footer { color: rgba(222,212,192,.6); }
+      .site-footer a { color: rgba(232,223,205,.8); }
+      #header.is-scrolled #header-bar > a[data-od-id="site-logo"], #header.is-scrolled #header-bar ul a { color: var(--cream-text) !important; }
+      #header.is-scrolled .header-cta { color: var(--cream-text); border-color: rgba(232,223,205,.45); }
+      #header.is-scrolled .header-cta:hover { color: #15231d; border-color: #c9ab78; }
+      #mobile-menu a { color: rgba(232,223,205,.9) !important; }
+      .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem) !important; line-height: 1.02 !important; max-width: 16ch; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
   </head>
