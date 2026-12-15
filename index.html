@@ -857,8 +857,44 @@
       /* Email row: underline only the hovered action */
       .contact-row-email:hover .contact-action { border-bottom-color: transparent; }
       .contact-row-email .contact-action:hover, .contact-row-email .contact-action:focus-visible { border-bottom-color: #c9ab78; }
+      /* Cookie banner */
+      .cookie-banner { position: fixed; z-index: 90; left: 1rem; right: 1rem; bottom: 1rem; max-width: 34rem; margin-left: auto; padding: 1.25rem 1.4rem; background: #faf8f3; color: #171c1a; border: 1px solid rgba(28,47,38,.2); border-radius: 6px; box-shadow: 0 20px 50px -20px rgba(21,35,29,.45); font-size: .9rem; line-height: 1.55; opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; }
+      .cookie-banner.is-visible { opacity: 1; transform: none; }
+      .cookie-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+      .cookie-btn { min-height: 2.6rem; padding: 0 1.2rem; border-radius: 2px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .25s ease, border-color .25s ease; }
+      .cookie-decline { background: transparent; border: 1px solid rgba(23,28,26,.3); color: #171c1a; }
+      .cookie-decline:hover { border-color: #171c1a; }
+      .cookie-accept { background: #1c2f26; border: 1px solid #1c2f26; color: #e8dfcd; }
+      .cookie-accept:hover { background: #15231d; }
+      .cookie-settings-link { margin-top: .5rem; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: rgba(232,223,205,.7); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+      .cookie-settings-link:hover { color: #c9ab78; }
+      @media (prefers-reduced-motion: reduce) { .cookie-banner { transition: none; } }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <!-- Google Analytics 4 with Consent Mode v2: nothing loads until the visitor accepts -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("consent", "default", {
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+        analytics_storage: "denied", wait_for_update: 500
+      });
+      (function () {
+        var GA_ID = "G-RJJ724R47Y";
+        window.bkLoadAnalytics = function () {
+          if (window.bkAnalyticsLoaded) return;
+          window.bkAnalyticsLoaded = true;
+          gtag("consent", "update", { analytics_storage: "granted" });
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+          document.head.appendChild(s);
+          gtag("js", new Date());
+          gtag("config", GA_ID, { anonymize_ip: true });
+        };
+        try { if (localStorage.getItem("bk-consent") === "granted") window.bkLoadAnalytics(); } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="font-sans text-charcoal-800 bg-cream-50 antialiased">
     <a href="#main" class="skip-link">Към съдържанието</a>
@@ -2432,6 +2468,7 @@
       </div>
       <div class="mx-auto max-w-7xl footer-bottom">
         <p>&copy; 2026 При Братя Коцеви. Всички права запазени.</p>
+        <button type="button" class="cookie-settings-link" id="cookie-settings">Настройки за бисквитки</button>
       </div>
     </footer>
 
@@ -2837,6 +2874,66 @@
             }
           });
         });
+      })();
+    </script>
+
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Бисквитки" hidden>
+      <p>Използваме бисквитки от Google Analytics, за да виждаме анонимно колко хора посещават сайта и как го разглеждат. Така го правим по-удобен.</p>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn cookie-decline" id="cookie-decline">Отказвам</button>
+        <button type="button" class="cookie-btn cookie-accept" id="cookie-accept">Приемам</button>
+      </div>
+    </div>
+
+    <script>
+      (function initConsentAndTracking() {
+        var banner = document.getElementById("cookie-banner");
+        function getChoice() { try { return localStorage.getItem("bk-consent"); } catch (e) { return null; } }
+        function setChoice(v) { try { localStorage.setItem("bk-consent", v); } catch (e) {} }
+        function show() { banner.hidden = false; requestAnimationFrame(function () { banner.classList.add("is-visible"); }); }
+        function hide() { banner.classList.remove("is-visible"); setTimeout(function () { banner.hidden = true; }, 300); }
+        if (!getChoice()) setTimeout(show, 800);
+        document.getElementById("cookie-accept").addEventListener("click", function () { setChoice("granted"); window.bkLoadAnalytics(); hide(); });
+        document.getElementById("cookie-decline").addEventListener("click", function () {
+          var had = getChoice() === "granted";
+          setChoice("denied"); gtag("consent", "update", { analytics_storage: "denied" }); hide();
+          if (had) {
+            document.cookie.split(";").forEach(function (c) {
+              var n = c.split("=")[0].trim();
+              if (n.indexOf("_ga") === 0) {
+                document.cookie = n + "=; Max-Age=0; path=/; domain=.bratyakotsevi.com";
+                document.cookie = n + "=; Max-Age=0; path=/";
+              }
+            });
+          }
+        });
+        var settings = document.getElementById("cookie-settings");
+        if (settings) settings.addEventListener("click", show);
+
+        // ---- events (only sent if analytics was accepted) ----
+        function track(name, params) { if (window.bkAnalyticsLoaded) gtag("event", name, params || {}); }
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest("a, button");
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          if (href.indexOf("tel:") === 0) track("phone_click", { phone: href.slice(4), location: a.closest("footer") ? "footer" : "contact" });
+          else if (href.indexOf("mailto:") === 0) track("email_click");
+          else if (a.classList.contains("copy-email")) track("email_copy");
+          else if (href.indexOf("google.com/maps") !== -1) track("map_click");
+          else if (href === "#contact") track("cta_click", { label: a.textContent.trim(), section: (a.closest("section, header") || {}).id || "header" });
+          else if (a.classList.contains("gallery-tab")) track("gallery_category", { category: a.getAttribute("data-filter") });
+          else if (a.classList.contains("gallery-item")) track("gallery_open", { photo: a.getAttribute("aria-label") });
+          else if (a.id === "gallery-toggle") track("gallery_show_all");
+        }, true);
+        document.querySelectorAll(".villa-guide details").forEach(function (d) {
+          d.addEventListener("toggle", function () { if (d.open) track("guide_open", { topic: d.querySelector("summary").textContent.trim() }); });
+        });
+        var marks = [25, 50, 75, 100], sent = {};
+        window.addEventListener("scroll", function () {
+          var h = document.documentElement;
+          var pct = (h.scrollTop + window.innerHeight) / h.scrollHeight * 100;
+          marks.forEach(function (m) { if (pct >= m - 1 && !sent[m]) { sent[m] = true; track("scroll_depth", { percent: m }); } });
+        }, { passive: true });
       })();
     </script>
   </body>
