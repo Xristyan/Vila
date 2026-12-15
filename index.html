@@ -869,6 +869,25 @@
       .cookie-settings-link { margin-top: .5rem; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: rgba(232,223,205,.7); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
       .cookie-settings-link:hover { color: #c9ab78; }
       @media (prefers-reduced-motion: reduce) { .cookie-banner { transition: none; } }
+      /* Cookie banner v2: accept first, brass */
+      .cookie-title { font-family: "Cormorant Garamond", Georgia, serif; font-feature-settings: normal; font-size: 1.3rem; font-weight: 600; margin-bottom: .35rem; }
+      .cookie-actions { justify-content: flex-start !important; }
+      .cookie-accept { background: #c9ab78 !important; border-color: #c9ab78 !important; color: #15231d !important; }
+      .cookie-accept:hover { background: #d8bf93 !important; border-color: #d8bf93 !important; }
+      .cookie-decline { border-color: rgba(23,28,26,.45) !important; }
+      .cookie-more { background: none; border: 0; padding: 0; font: inherit; color: #8a6a3a; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .cookie-policy { width: min(40rem, calc(100% - 2rem)); max-height: min(85vh, 46rem); padding: 0; border: 0; border-radius: 8px; background: #faf8f3; color: #171c1a; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+      .cookie-policy::backdrop { background: rgba(21,35,29,.55); }
+      .cookie-policy-inner { position: relative; padding: 2rem 1.75rem; font-size: .92rem; line-height: 1.65; }
+      .cookie-policy h2 { font-size: 2rem; line-height: 1.1; margin: 0 2rem 1rem 0; }
+      .cookie-policy h3 { font-weight: 600; margin: 1.4rem 0 .4rem; }
+      .cookie-policy a { color: #8a6a3a; text-decoration: underline; }
+      .cookie-policy table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+      .cookie-policy th, .cookie-policy td { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid rgba(23,28,26,.12); }
+      .cookie-policy th { font-weight: 600; }
+      .cookie-policy code { font-size: .8rem; background: rgba(23,28,26,.06); padding: .1rem .3rem; border-radius: 3px; white-space: nowrap; }
+      .cookie-policy .cookie-actions { margin-top: 1.5rem; }
+      .cookie-policy-close { position: absolute; top: .9rem; right: 1rem; width: 2.25rem; height: 2.25rem; border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #171c1a; }
     </style>
     <link rel="stylesheet" href="assets/css/tailwind.css" />
     <!-- Google Analytics 4 with Consent Mode v2: nothing loads until the visitor accepts -->
@@ -2877,13 +2896,41 @@
       })();
     </script>
 
-    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Бисквитки" hidden>
-      <p>Използваме бисквитки от Google Analytics, за да виждаме анонимно колко хора посещават сайта и как го разглеждат. Така го правим по-удобен.</p>
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cookie-title" hidden>
+      <p class="cookie-title" id="cookie-title">Бисквитки за статистика</p>
+      <p>Използваме Google Analytics, за да разберем колко хора посещават сайта и кои части разглеждат. Бисквитките се слагат само ако ги приемете. <button type="button" class="cookie-more" data-open-policy>Научете повече</button></p>
       <div class="cookie-actions">
-        <button type="button" class="cookie-btn cookie-decline" id="cookie-decline">Отказвам</button>
         <button type="button" class="cookie-btn cookie-accept" id="cookie-accept">Приемам</button>
+        <button type="button" class="cookie-btn cookie-decline" id="cookie-decline">Отказвам</button>
       </div>
     </div>
+
+    <dialog class="cookie-policy" id="cookie-policy" aria-labelledby="cookie-policy-title">
+      <div class="cookie-policy-inner">
+        <button type="button" class="cookie-policy-close" data-close-policy aria-label="Затвори">&times;</button>
+        <h2 id="cookie-policy-title" class="font-serif">Политика за бисквитки</h2>
+        <p>Този сайт се поддържа от „При Братя Коцеви“, с. Голяма Желязна, община Троян. За въпроси: <a href="mailto:renetapetrova050@gmail.com">renetapetrova050@gmail.com</a>, +359 888 003 702.</p>
+        <h3>Какво използваме</h3>
+        <table>
+          <thead><tr><th>Име</th><th>Цел</th><th>Срок</th></tr></thead>
+          <tbody>
+            <tr><td><code>bk-consent</code></td><td>Запомня дали сте приели или отказали. Необходимо, пази се само във вашия браузър.</td><td>до изтриване</td></tr>
+            <tr><td><code>_ga</code></td><td>Google Analytics: разграничава отделните посетители.</td><td>2 години</td></tr>
+            <tr><td><code>_ga_RJJ724R47Y</code></td><td>Google Analytics: пази състоянието на посещението.</td><td>2 години</td></tr>
+          </tbody>
+        </table>
+        <h3>Защо</h3>
+        <p>Само за обобщена статистика: колко хора влизат, от какво устройство, откъде идват, докъде скролват и кои бутони натискат (например телефон или имейл). Не използваме данните за реклама и не ги продаваме.</p>
+        <h3>Кой получава данните</h3>
+        <p>Google Ireland Limited, като доставчик на Google Analytics. Данните може да се обработват и в САЩ съгласно Рамката за защита на данните ЕС–САЩ. Google Analytics 4 не съхранява IP адреси.</p>
+        <h3>Как да промените избора си</h3>
+        <p>Бисквитките на Google Analytics се слагат само след като натиснете „Приемам“. Можете да промените избора си по всяко време от „Настройки за бисквитки“ най-долу на страницата или да изтриете бисквитките от настройките на браузъра.</p>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-btn cookie-accept" data-policy-accept>Приемам</button>
+          <button type="button" class="cookie-btn cookie-decline" data-policy-decline>Отказвам</button>
+        </div>
+      </div>
+    </dialog>
 
     <script>
       (function initConsentAndTracking() {
@@ -2893,7 +2940,14 @@
         function show() { banner.hidden = false; requestAnimationFrame(function () { banner.classList.add("is-visible"); }); }
         function hide() { banner.classList.remove("is-visible"); setTimeout(function () { banner.hidden = true; }, 300); }
         if (!getChoice()) setTimeout(show, 800);
-        document.getElementById("cookie-accept").addEventListener("click", function () { setChoice("granted"); window.bkLoadAnalytics(); hide(); });
+        var policy = document.getElementById("cookie-policy");
+        function accept() { setChoice("granted"); window.bkLoadAnalytics(); hide(); if (policy.open) policy.close(); }
+        document.getElementById("cookie-accept").addEventListener("click", accept);
+        document.querySelectorAll("[data-policy-accept]").forEach(function (b) { b.addEventListener("click", accept); });
+        document.querySelectorAll("[data-open-policy]").forEach(function (b) { b.addEventListener("click", function () { policy.showModal(); }); });
+        document.querySelectorAll("[data-close-policy]").forEach(function (b) { b.addEventListener("click", function () { policy.close(); }); });
+        policy.addEventListener("click", function (e) { if (e.target === policy) policy.close(); });
+        document.querySelectorAll("[data-policy-decline]").forEach(function (b) { b.addEventListener("click", function () { document.getElementById("cookie-decline").click(); policy.close(); }); });
         document.getElementById("cookie-decline").addEventListener("click", function () {
           var had = getChoice() === "granted";
           setChoice("denied"); gtag("consent", "update", { analytics_storage: "denied" }); hide();
